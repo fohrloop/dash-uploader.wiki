@@ -29,7 +29,7 @@ import dash_uploader as du
     output=Output("callback-output", "children"),
     id="dash-uploader",
 )
-def callback_on_completion(status: du.UploadStatus):
+def callback_on_completion(status): # <------- NEW: du.UploadStatus
     return html.Ul([html.Li(str(x)) for x in status.uploaded_files])
 
 
