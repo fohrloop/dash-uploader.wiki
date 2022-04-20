@@ -1,1 +1,1 @@
-- Migration guide
+- [Migration Guide](https://github.com/np-8/dash-uploader/wiki/Migration-Guide)
