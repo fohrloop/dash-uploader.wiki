@@ -16,7 +16,7 @@ import dash_uploader as du
     output=Output('callback-output', 'children'),
     id='dash-uploader',
 )
-def get_a_list(filenames): # <------- OLD: list of filenames
+def callback_on_completion(filenames): # <------- OLD: list of filenames
     return html.Ul([html.Li(filenames)])
 ```
 
