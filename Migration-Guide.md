@@ -4,7 +4,7 @@ In dash-uploader 0.7.0, the multifile upload functionality has been fixed. The u
 
 ## Callbacks
 
-- There is a **backwards incompatible change** in the `@du.callback` syntax. The `filenames` argument (list of str) was changed to `status` (`du.UploadStatus`). 
+- There is a **backwards incompatible change** in the `@du.callback` syntax. The `filenames` argument (list of str) was changed to `status` ([du.UploadStatus](https://github.com/np-8/dash-uploader/blob/dev/docs/dash-uploader.md#duuploadstatus)). 
 - The support for `@app.callback` was removed (see below)
 - Previously (0.3.0 to 0.6.0) the callback syntax was
 
