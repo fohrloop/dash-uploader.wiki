@@ -4,7 +4,8 @@ In dash-uploader 0.7.0, the multifile upload functionality has been fixed. The u
 
 ## Callbacks
 
-- This is a backwards incompatible change.
+- There is a **backwards incompatible change** in the `@du.callback` syntax. The `filenames` argument (list of str) was changed to `status` (`du.UploadStatus`). 
+- The support for `@app.callback` was removed (see below)
 - Previously (0.3.0 to 0.6.0) the callback syntax was
 
 ```python
@@ -44,8 +45,21 @@ The `du.UploadStatus` object has following attributes:
 - `status.uploaded_size_mb` (float):  Size of files uploaded in Megabytes
 - `status.total_size_mb` (float):  Total size of files to be uploaded in Megabytes
 - `status.upload_id` (str or None): The upload id used in the upload process, if any.
-- `status.progress` (float): From 0 to 1, indicating the current upload progress of all files. From `flow.progress()`. Todo: Is this calculated based on amount of files or total file size?
+- `status.progress` (float): From 0 to 1, indicating the current upload progress of all files. From `flow.progress()`. 
 
+**Note**: Using the `@app.callback` syntax, like
+
+```python
+@app.callback(
+    Output('callback-output', 'children'),
+    [Input('dash-uploader', 'isCompleted')],
+    [State('dash-uploader', 'fileNames'),
+     State('dash-uploader', 'upload_id')],
+)
+def some_callback():
+    # do stuff
+```
+is not supported anymore in 0.7.0, as the attributes of the underlying JS component are considered as implementation details. Although, it is possible if you *really* need to do so, for example when writing tests for dash-uploader, when developing a new feature.  For details, search for `app.callback` in the source code.
 
 ## Other
 - Changed the CSS class of the component to be `dash-uploader-completed`, instead of `dash-uploader-complete`, when upload is completed.
